@@ -1,5 +1,9 @@
-﻿// This program demonstrate how move() works on example of duplicating and
-// moving heavy vector
+﻿// WARNING. This program use a lot of RAM (1.6 GB), if you are not confident in
+// the capabilities of your computer - decrease the size of MainVectorSize
+// variable 
+
+// This program demonstrate how move() works on example of duplicating
+// and moving heavy vector
 
 #include <chrono>
 #include <iostream>
@@ -10,8 +14,9 @@ int main() {
   const std::chrono::steady_clock::time_point StartTime =
       std::chrono::steady_clock::now();
 
-  // Creating heavy vector of 2e8 empty floats
-  std::vector<float> MainVector(2e8, 0.);
+  int MainVectorSize = 2e8;
+  // Creating heavy vector of empty floats
+  std::vector<float> MainVector(MainVectorSize, 0.);
   std::cout << "Created original vector:\nSize: " << MainVector.size()
             << ".\nData usage: "
             << (MainVector.capacity() * sizeof(MainVector[0])) / (1024. * 1024.)
